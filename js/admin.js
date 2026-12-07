@@ -1,6 +1,6 @@
 import {
   db, configurado, $, esc, dinero, urlSegura, CONFIG,
-  pintarMarco, pintarBote, alCambiarSesion, cargarJuego
+  pintarMarco, pintarBote, exigirSesion, cargarJuego
 } from './app.js';
 import { score } from './standings.js';
 import {
@@ -12,11 +12,8 @@ pintarMarco('admin.html');
 let juego = null;
 const cambios = new Map();   // "uid:idx" → { uid, index, action, name, text }
 
-if (!configurado) {
-  $('#bloqueo').textContent = 'Conecta Firebase primero (ver README).';
-} else {
-  alCambiarSesion(async ({ user, admin }) => {
-    if (!user) { location.href = 'login.html?next=admin.html'; return; }
+{
+  exigirSesion(async ({ user, admin }) => {
     if (!admin) {
       $('#bloqueo').innerHTML = `Esta sección es solo para el administrador. Tu ID de usuario es <code>${esc(user.uid)}</code> (lo necesitas para darte de alta como admin, ver README).`;
       return;

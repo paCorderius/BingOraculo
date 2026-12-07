@@ -1,15 +1,13 @@
 import {
   db, configurado, $, esc, fecha, urlSegura, etiquetaEntrada,
-  pintarMarco, pintarBote, alCambiarSesion, cargarJuego
+  pintarMarco, pintarBote, exigirSesion, cargarJuego
 } from './app.js';
 import { collection, getDocs, query, orderBy, doc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 pintarMarco('visiones.html');
 
-if (!configurado) {
-  $('#lista').innerHTML = '<p class="tenue">Conecta Firebase para ver las visiones.</p>';
-} else {
-  alCambiarSesion(async ({ admin }) => {
+{
+  exigirSesion(async ({ admin }) => {
     try {
       const [snap, juego] = await Promise.all([
         getDocs(query(collection(db, 'posts'), orderBy('createdAt', 'desc'))),

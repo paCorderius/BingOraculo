@@ -49,6 +49,22 @@ export function alCambiarSesion(cb) {
     cb(sesion);
   });
 }
+/** Todo el sitio pide sesión: sin ella (o sin Firebase), manda a login.html
+ *  y regresa a esta misma página después de entrar. */
+export function irALogin() {
+  const aqui = location.pathname.split('/').pop() || 'index.html';
+  const next = aqui === 'index.html' ? '' : '?next=' + encodeURIComponent(aqui + location.search + location.hash);
+  location.replace('login.html' + next);
+}
+export function exigirSesion(cb) {
+  if (!configurado) { irALogin(); return; }
+  alCambiarSesion(s => {
+    if (!s.user) { irALogin(); return; }
+    const main = document.querySelector('main');
+    if (main) main.style.visibility = 'visible';
+    cb(s);
+  });
+}
 export async function salir() { await signOut(auth); location.href = 'index.html'; }
 
 /* ── Datos del juego ────────────────────────────────────── */

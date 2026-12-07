@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<main class="contenedor">
+<main class="contenedor" style="visibility:hidden">
 <article class="reglas tarjeta" style="padding:clamp(24px,4vw,48px)">
   <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
     <img class="icono" src="assets/icons/pergamino.svg" alt="" width="64" height="64">
@@ -115,11 +115,11 @@
 </article>
 </main>
 <script type="module">
-  import { CONFIG, configurado, pintarMarco, pintarBote, alCambiarSesion, cargarJuego } from './js/app.js';
+  import { CONFIG, pintarMarco, pintarBote, exigirSesion, cargarJuego } from './js/app.js';
   pintarMarco('reglas.html');
   document.getElementById('clabe').textContent = CONFIG.clabe;
   document.getElementById('banco').textContent = CONFIG.banco;
-  if (configurado) alCambiarSesion(async () => { try { pintarBote((await cargarJuego()).bote); } catch (e) { console.warn(e); } });
+  exigirSesion(async () => { try { pintarBote((await cargarJuego()).bote); } catch (e) { console.warn(e); } });
 </script>
 </body>
 </html>

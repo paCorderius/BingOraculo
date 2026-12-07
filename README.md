@@ -6,6 +6,8 @@ By PaCordero.
 
 ## Páginas
 
+Todo el sitio pide sesión: sin sesión, cualquier página manda a `login.html` y, al entrar, regresa a la página que se pidió. Las reglas de Firestore también exigen sesión para leer.
+
 | Página | Qué hace |
 |---|---|
 | `index.html` | Línea del año, últimas 3 visiones, Mi Carta y ranking. Si el vidente no ha escrito su Carta, eso es lo primero que ve. |

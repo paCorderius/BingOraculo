@@ -1,6 +1,6 @@
 import {
   db, configurado, $, esc, fecha, icono, cartaAbierta, CONFIG,
-  pintarMarco, pintarBote, alCambiarSesion, cargarJuego, cartaHTML
+  pintarMarco, pintarBote, exigirSesion, cargarJuego, cartaHTML
 } from './app.js';
 import { score } from './standings.js';
 import { doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
@@ -9,12 +9,9 @@ const MAX = 140;
 const verUid = new URLSearchParams(location.search).get('v');
 pintarMarco(verUid ? '' : 'carta.html');
 
-if (!configurado) {
-  $('#vista').innerHTML = '<p class="tenue">Conecta Firebase para ver las Cartas.</p>';
-} else {
-  alCambiarSesion(async ({ user }) => {
-    const uid = verUid || user?.uid;
-    if (!uid) { location.href = 'login.html?next=carta.html'; return; }
+{
+  exigirSesion(async ({ user }) => {
+    const uid = verUid || user.uid;
     try {
       const juego = await cargarJuego();
       pintarBote(juego.bote);

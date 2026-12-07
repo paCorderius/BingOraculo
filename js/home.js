@@ -1,21 +1,15 @@
 import {
   CONFIG, configurado, $, esc, fecha, dinero, cartaAbierta, icono,
-  pintarMarco, pintarBote, alCambiarSesion, cargarJuego, ultimasEntradas, cartaHTML, rankingHTML, urlSegura, etiquetaEntrada
+  pintarMarco, pintarBote, exigirSesion, cargarJuego, ultimasEntradas, cartaHTML, rankingHTML, urlSegura, etiquetaEntrada
 } from './app.js';
 import { score } from './standings.js';
 
 pintarMarco('index.html');
 pintarAnio();
 
-// La página principal es solo para videntes con sesión: sin sesión, al inicio de sesión.
-const irALogin = () => location.replace('login.html');
-
-if (!configurado) {
-  irALogin();
-} else {
-  alCambiarSesion(async ({ user }) => {
-    if (!user) { irALogin(); return; }
-    $('#inicio').style.visibility = 'visible';
+// Todo el sitio pide sesión (ver exigirSesion en app.js).
+{
+  exigirSesion(async ({ user }) => {
     try {
       const [juego, entradas] = await Promise.all([cargarJuego(), ultimasEntradas(3)]);
       pintarBote(juego.bote);
