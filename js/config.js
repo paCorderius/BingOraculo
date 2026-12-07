@@ -8,7 +8,7 @@ export const CONFIG = {
   limiteCarta: new Date('2027-01-01T06:00:00Z'),
   limitePago: '15 de enero de 2027',
   banco: 'BBVA México',
-  clabe: '[CLABE PENDIENTE]',      // ← escribe aquí tu CLABE
+  clabe: '012180 015843280919',      // ← escribe aquí tu CLABE
   consejo: 'Francisco Cordero y 2 participantes elegidos al azar',
   zonaHoraria: 'America/Mexico_City'
 };
