@@ -1,10 +1,10 @@
 import {
   CONFIG, configurado, $, esc, fecha, dinero, cartaAbierta, icono,
   pintarMarco, pintarBote, exigirSesion, cargarJuego, ultimasEntradas, cartaHTML, rankingHTML, urlSegura, etiquetaEntrada
-} from './app.js';
-import { score } from './standings.js';
+} from './app.js?v=5';
+import { score } from './standings.js?v=5';
 
-pintarMarco('index.html');
+pintarMarco('inicio.html');
 pintarAnio();
 
 // Todo el sitio pide sesión (ver exigirSesion en app.js).
@@ -98,7 +98,7 @@ function pintarMiCarta(juego, user) {
   const cuerpo = $('#carta-cuerpo');
   if (!user) {
     cuerpo.innerHTML = `<p class="tenue">Entra o crea tu cuenta para escribir tus 24 visiones.</p>
-      <a class="boton lleno" href="login.html">Entrar al oráculo</a>`;
+      <a class="boton lleno" href="index.html">Entrar al oráculo</a>`;
     return;
   }
   const carta = juego.cartas[user.uid];

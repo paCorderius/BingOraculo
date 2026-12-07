@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/icons/luna.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
 <main class="contenedor" style="visibility:hidden">
@@ -23,7 +23,7 @@
   <section>
     <h2>Resumen</h2>
     <ol>
-      <li>Crea tu cuenta en esta página (<a href="login.html?modo=crear">Crear cuenta</a>).</li>
+      <li>Crea tu cuenta en esta página (<a href="index.html?modo=crear">Crear cuenta</a>).</li>
       <li>Escribe tus 24 predicciones en <a href="carta.html">Mi Carta</a> a más tardar el <b>31 de diciembre de 2026 a las 11:59 pm</b>. Tu Carta se genera automáticamente y todos pueden verla.</li>
       <li>Paga la cuota de ingreso de <b>$50.00 MXN</b> a más tardar el <b>15 de enero de 2027</b>.</li>
     </ol>
@@ -115,11 +115,21 @@
 </article>
 </main>
 <script type="module">
-  import { CONFIG, pintarMarco, pintarBote, exigirSesion, cargarJuego } from './js/app.js';
+  import { CONFIG, pintarMarco, pintarBote, exigirSesion, cargarJuego } from './js/app.js?v=5';
   pintarMarco('reglas.html');
   document.getElementById('clabe').textContent = CONFIG.clabe;
   document.getElementById('banco').textContent = CONFIG.banco;
   exigirSesion(async () => { try { pintarBote((await cargarJuego()).bote); } catch (e) { console.warn(e); } });
+</script>
+<script>
+  // Red de seguridad: si la sesión no se confirma en 10 s, no dejar la página en blanco.
+  setTimeout(function () {
+    var m = document.querySelector('main');
+    if (m && m.style.visibility === 'hidden') {
+      m.style.visibility = 'visible';
+      m.insertAdjacentHTML('afterbegin', '<div class="aviso error">El oráculo tarda en responder. Recarga la página; si sigue igual, <a href="index.html">vuelve a iniciar sesión</a>.</div>');
+    }
+  }, 10000);
 </script>
 </body>
 </html>

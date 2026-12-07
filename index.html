@@ -3,79 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BingOráculo 2027</title>
-<meta name="description" content="El bingo de predicciones del año 2027.">
+<title>Entrar · BingOráculo 2027</title>
 <link rel="icon" href="assets/icons/luna.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
-<!-- Oculta hasta confirmar la sesión: sin sesión se redirige a login.html -->
-<main class="contenedor" id="inicio" style="visibility:hidden">
+<main class="contenedor" style="align-items:center">
+  <section class="tarjeta" style="width:100%;max-width:460px;padding:32px">
+    <div style="display:flex;justify-content:center;margin-bottom:12px"><img class="icono" src="assets/icons/bola.svg" alt="" width="72" height="72"></div>
+    <h1 style="text-align:center" id="titulo">Entra al oráculo</h1>
+    <p class="tenue" style="text-align:center;margin:8px 0 24px" id="subtitulo">Necesitas una cuenta para escribir tu Carta.</p>
 
-  <!-- Aparece primero solo si el vidente aún no sube su Carta -->
-  <section id="sec-pendiente" class="tarjeta oculto" style="padding:32px">
-    <div class="fila" style="align-items:center">
-      <img class="icono" src="assets/icons/tarot.svg" alt="" width="96" height="96">
-      <div style="flex:1 1 320px">
-        <h2>Tu Carta aún está en blanco</h2>
-        <p class="tenue" style="margin:8px 0 0">Escribe tus 24 visiones para 2027. Puedes cambiarlas cuantas veces quieras hasta el <b style="color:var(--oro)">31 de diciembre de 2026 a las 11:59 p.m.</b> <span id="pendiente-cuenta"></span></p>
+    <div class="fila" role="tablist" style="gap:8px;margin-bottom:20px">
+      <button class="boton lleno" style="flex:1" role="tab" id="tab-entrar" aria-selected="true">Entrar</button>
+      <button class="boton" style="flex:1" role="tab" id="tab-crear" aria-selected="false">Crear cuenta</button>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="campo oculto" id="campo-nombre">
+        <label for="nombre">Nombre de vidente (visible para todos)</label>
+        <input type="text" id="nombre" maxlength="30" autocomplete="nickname" placeholder="Ej. Sofi M.">
       </div>
-      <a class="boton lleno" href="carta.html">Escribir mis 24 visiones</a>
-    </div>
-  </section>
-
-  <section class="tarjeta anio" aria-labelledby="anio-titulo">
-    <img class="icono anio-deco" src="assets/icons/constelacion.svg" alt="" width="150" height="150">
-    <div class="etiqueta" id="anio-titulo"><img class="icono" src="assets/icons/reloj.svg" alt="" width="22" height="22">El año revelado</div>
-    <div class="anio-cifras">
-      <div class="anio-pct" id="anio-pct">0%</div>
-      <div id="anio-fecha" style="font-size:14px;line-height:1.4"></div>
-    </div>
-    <div class="pista" role="progressbar" aria-label="Avance del año" aria-valuemin="0" aria-valuemax="100" id="pista">
-      <div class="pista-relleno" id="pista-relleno" style="width:0%"></div>
-      <svg class="pista-estrella" id="pista-estrella" style="left:0%" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6.1 4.5 2.3 7.3L12 16.6 5.8 21l2.3-7.3L2 9.2h7.6z" fill="#F1E1B1" stroke="#0C0023" stroke-width="1.2"></path></svg>
-    </div>
-    <div class="meses" id="meses"></div>
-    <p id="anio-texto" style="margin:22px 0 0;font-size:14px;position:relative"></p>
-  </section>
-
-  <section aria-labelledby="vis-titulo" style="display:flex;flex-direction:column;gap:12px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
-      <h2 id="vis-titulo"><img class="icono" src="assets/icons/vela.svg" alt="" width="32" height="32">Últimas visiones</h2>
-      <a href="visiones.html" style="font-size:13px">Ver todas</a>
-    </div>
-    <div class="visiones-grid" id="visiones"><p class="tenue">Cargando…</p></div>
-  </section>
-
-  <section class="fila">
-    <div id="carta" class="tarjeta" style="flex:1 1 560px">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:18px">
-        <h2><img class="icono" src="assets/icons/tarot.svg" alt="" width="32" height="32"><span id="carta-titulo">Mi Carta</span></h2>
-        <div id="carta-resumen" style="font-size:14px"></div>
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" required autocomplete="email">
       </div>
-      <div id="carta-cuerpo"><p class="tenue">Cargando…</p></div>
-    </div>
-
-    <div id="ranking" class="tarjeta" style="flex:1 1 400px">
-      <h2 style="margin-bottom:4px"><img class="icono" src="assets/icons/corona.svg" alt="" width="32" height="32">Los Videntes</h2>
-      <div class="tenue" style="font-size:13px;margin-bottom:16px">Premio si el año terminara hoy · toca un nombre para ver su Carta</div>
-      <div id="ranking-lista"><p class="tenue">Cargando…</p></div>
-      <p id="ranking-pie" class="tenue" style="margin:16px 0 0;font-size:12px"></p>
-      <div id="espera" style="margin-top:16px;font-size:13px"></div>
-    </div>
-  </section>
-
-  <section class="tarjeta fila" style="align-items:center;gap:20px;padding:22px 28px">
-    <img class="icono" src="assets/icons/pergamino.svg" alt="" width="48" height="48">
-    <div style="flex:1 1 320px">
-      <div style="font-family:var(--serif);font-size:26px;font-weight:600;color:var(--oro)">El pergamino de las reglas</div>
-      <div class="tenue" style="font-size:14px;margin-top:4px">Cuota $50 · 24 visiones · todas deben cumplirse en 2027 · premios 60 / 30 / 10 %</div>
-    </div>
-    <a class="boton" href="reglas.html">Leer las reglas</a>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" required minlength="6" autocomplete="current-password">
+      </div>
+      <div id="mensaje" class="aviso error oculto" role="alert" style="margin-bottom:16px"></div>
+      <button class="boton lleno" style="width:100%" type="submit" id="enviar">Entrar</button>
+      <p style="text-align:center;font-size:13px;margin:16px 0 0"><a href="#" id="olvide">Olvidé mi contraseña</a></p>
+    </form>
   </section>
 </main>
-<script type="module" src="js/home.js"></script>
+<script type="module" src="js/login.js?v=5"></script>
 </body>
 </html>

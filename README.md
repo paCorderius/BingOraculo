@@ -6,12 +6,12 @@ By PaCordero.
 
 ## Páginas
 
-Todo el sitio pide sesión: sin sesión, cualquier página manda a `login.html` y, al entrar, regresa a la página que se pidió. Las reglas de Firestore también exigen sesión para leer.
+Todo el sitio pide sesión: sin sesión, cualquier página manda a `index.html` (inicio de sesión) y, al entrar, regresa a la página que se pidió. Las reglas de Firestore también exigen sesión para leer.
 
 | Página | Qué hace |
 |---|---|
-| `index.html` | Línea del año, últimas 3 visiones, Mi Carta y ranking. Si el vidente no ha escrito su Carta, eso es lo primero que ve. |
-| `login.html` | Entrar o crear cuenta (correo y contraseña). |
+| `index.html` | **Página por defecto:** entrar o crear cuenta (correo y contraseña). Con sesión abierta, pasa directo a `inicio.html`. |
+| `inicio.html` | Línea del año, últimas 3 visiones, Mi Carta y ranking. Si el vidente no ha escrito su Carta, eso es lo primero que ve. |
 | `carta.html` | Mi Carta: escribir y editar las 24 visiones hasta el 31/dic/2026 11:59 p.m.; después queda sellada. `carta.html?v=<uid>` muestra la Carta de cualquier vidente. |
 | `visiones.html` | Blog de "Últimas visiones": cada validación o anulación, con enlaces a las predicciones y a la fuente. |
 | `reglas.html` | El pergamino de las reglas. |

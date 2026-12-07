@@ -1,16 +1,16 @@
-import { auth, db, configurado, $, pintarMarco } from './app.js';
+import { auth, db, configurado, $, pintarMarco } from './app.js?v=5';
 import {
   signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { doc, getDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-pintarMarco('login.html');
+pintarMarco('index.html');
 let modo = 'entrar';
 let enviando = false;
 
 const destino = () => {
   const n = new URLSearchParams(location.search).get('next');
-  return n && /^[a-z]+\.html([?#].*)?$/.test(n) ? n : 'index.html';
+  return n && /^[a-z]+\.html([?#].*)?$/.test(n) ? n : 'inicio.html';
 };
 
 function cambiarModo(m) {

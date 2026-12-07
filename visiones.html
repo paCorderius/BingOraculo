@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/icons/luna.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
 <main class="contenedor" style="visibility:hidden;max-width:900px">
@@ -17,6 +17,16 @@
   </div>
   <div id="lista" style="display:flex;flex-direction:column;gap:20px"><p class="tenue">Cargando…</p></div>
 </main>
-<script type="module" src="js/visiones.js"></script>
+<script type="module" src="js/visiones.js?v=5"></script>
+<script>
+  // Red de seguridad: si la sesión no se confirma en 10 s, no dejar la página en blanco.
+  setTimeout(function () {
+    var m = document.querySelector('main');
+    if (m && m.style.visibility === 'hidden') {
+      m.style.visibility = 'visible';
+      m.insertAdjacentHTML('afterbegin', '<div class="aviso error">El oráculo tarda en responder. Recarga la página; si sigue igual, <a href="index.html">vuelve a iniciar sesión</a>.</div>');
+    }
+  }, 10000);
+</script>
 </body>
 </html>

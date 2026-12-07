@@ -4,9 +4,9 @@ import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/fi
 import {
   getFirestore, doc, getDoc, getDocs, collection, query, orderBy, limit
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { firebaseConfig } from './firebase-config.js';
-import { CONFIG } from './config.js';
-import { standings, score } from './standings.js';
+import { firebaseConfig } from './firebase-config.js?v=5';
+import { CONFIG } from './config.js?v=5';
+import { standings, score } from './standings.js?v=5';
 
 export { CONFIG };
 export const configurado = !String(firebaseConfig.apiKey).startsWith('PEGA_AQUI');
@@ -49,12 +49,12 @@ export function alCambiarSesion(cb) {
     cb(sesion);
   });
 }
-/** Todo el sitio pide sesión: sin ella (o sin Firebase), manda a login.html
+/** Todo el sitio pide sesión: sin ella (o sin Firebase), manda al inicio de sesión (index.html)
  *  y regresa a esta misma página después de entrar. */
 export function irALogin() {
   const aqui = location.pathname.split('/').pop() || 'index.html';
-  const next = aqui === 'index.html' ? '' : '?next=' + encodeURIComponent(aqui + location.search + location.hash);
-  location.replace('login.html' + next);
+  const next = aqui === 'inicio.html' ? '' : '?next=' + encodeURIComponent(aqui + location.search + location.hash);
+  location.replace('index.html' + next);
 }
 export function exigirSesion(cb) {
   if (!configurado) { irALogin(); return; }
@@ -125,9 +125,9 @@ export function rankingHTML(tabla, miUid, max = Infinity) {
 
 /* ── Encabezado y pie ───────────────────────────────────── */
 const PAGINAS = [
-  ['index.html', 'Inicio', 'piramide'],
+  ['inicio.html', 'Inicio', 'piramide'],
   ['carta.html', 'Mi Carta', 'tarot'],
-  ['index.html#ranking', 'Videntes', 'corona'],
+  ['inicio.html#ranking', 'Videntes', 'corona'],
   ['visiones.html', 'Visiones', 'vela'],
   ['reglas.html', 'Reglas', 'pergamino']
 ];
@@ -136,7 +136,7 @@ export function pintarMarco(actual) {
   cab.innerHTML = `
   <div class="contenedor" style="padding-bottom:0;flex:none">
     <div class="encabezado">
-      <a class="marca" href="index.html">${icono('bola', 46)}
+      <a class="marca" href="inicio.html">${icono('bola', 46)}
         <div><div class="marca-nombre">BingOráculo</div><div class="marca-sub">Edición ${CONFIG.anio}</div></div></a>
       <nav class="menu" aria-label="Principal">
         ${PAGINAS.map(([h, t, i]) => `<a href="${h}"${h === actual ? ' aria-current="page"' : ''}>${icono(i)}${t}</a>`).join('')}
@@ -144,10 +144,11 @@ export function pintarMarco(actual) {
       </nav>
       <div class="sesion">
         <span class="bote">${icono('luna', 28)}Bote <b id="bote-total">—</b></span>
-        <span id="sesion-estado"><a href="login.html">Entrar</a></span>
+        <span id="sesion-estado"><a href="index.html">Entrar</a></span>
       </div>
     </div>
   </div>`;
+  if (actual === 'index.html') cab.querySelector('.menu')?.remove(), cab.querySelector('.sesion')?.remove();
   document.body.prepend(cab);
 
   const pie = document.createElement('footer');
@@ -169,7 +170,7 @@ function pintarSesion() {
     el.innerHTML = `<span>${esc(sesion.perfil?.name || sesion.user.email)}</span> · <a href="#" id="salir">Salir</a>`;
     $('#salir').addEventListener('click', e => { e.preventDefault(); salir(); });
   } else {
-    el.innerHTML = `<a href="login.html">Entrar</a>`;
+    el.innerHTML = `<a href="index.html">Entrar</a>`;
   }
   $('#nav-admin')?.classList.toggle('oculto', !sesion.admin);
 }

@@ -1,8 +1,8 @@
 import {
   db, configurado, $, esc, dinero, urlSegura, CONFIG,
   pintarMarco, pintarBote, exigirSesion, cargarJuego
-} from './app.js';
-import { score } from './standings.js';
+} from './app.js?v=5';
+import { score } from './standings.js?v=5';
 import {
   doc, getDoc, updateDoc, writeBatch, collection, serverTimestamp, deleteField
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
