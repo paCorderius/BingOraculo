@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administrador · BingOráculo 2027</title>
+<link rel="icon" href="assets/icons/luna.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="contenedor">
+  <div>
+    <h1 style="display:flex;align-items:center;gap:12px"><img class="icono" src="assets/icons/constelacion.svg" alt="" width="48" height="48">Consejo del oráculo</h1>
+    <p class="tenue" style="margin:8px 0 0">Sella pagos, valida o anula predicciones y publica cada decisión en Últimas visiones.</p>
+  </div>
+
+  <div id="bloqueo" class="aviso">Verificando permisos…</div>
+
+  <div id="panel" class="oculto" style="display:flex;flex-direction:column;gap:28px">
+    <section class="tarjeta">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px">
+        <h2><img class="icono" src="assets/icons/luna.svg" alt="" width="32" height="32">Sello de pago</h2>
+        <div id="pagos-resumen" class="tenue" style="font-size:14px"></div>
+      </div>
+      <div class="scroll-x">
+        <table class="tabla">
+          <thead><tr><th>Vidente</th><th>Correo</th><th>Carta</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="pagos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="fila" style="align-items:flex-start">
+      <div class="tarjeta" style="flex:2 1 560px">
+        <h2><img class="icono" src="assets/icons/tarot.svg" alt="" width="32" height="32">Validar predicciones</h2>
+        <div class="fila" style="gap:12px;margin:16px 0">
+          <div style="flex:1 1 260px">
+            <label for="buscar">Buscar en todas las Cartas</label>
+            <input type="search" id="buscar" placeholder="Ej. penales, Óscar, granizo…">
+          </div>
+          <div style="flex:0 1 220px">
+            <label for="filtro">Mostrar</label>
+            <select id="filtro" style="width:100%;min-height:44px;border-radius:10px;border:1px solid var(--borde);background:var(--noche);color:var(--texto);padding:0 10px;font:15px var(--sans)">
+              <option value="todas">Todas</option>
+              <option value="pendientes">Sin cumplir</option>
+              <option value="cumplidas">Cumplidas</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><input type="checkbox" id="incluir-sin-pago"> Incluir Cartas sin sello de pago</label>
+        <div id="predicciones"></div>
+      </div>
+
+      <aside class="tarjeta pendientes" style="flex:1 1 320px">
+        <h3>Cambios por guardar</h3>
+        <div id="cambios" style="margin:12px 0;font-size:14px"><p class="tenue">Toca “Validar” o “Anular” en una predicción.</p></div>
+        <form id="form-entrada" novalidate>
+          <label style="display:flex;align-items:center;gap:8px;margin-bottom:14px"><input type="checkbox" id="publicar" checked> Publicar una entrada en Últimas visiones</label>
+          <div id="campos-entrada">
+            <div class="campo"><label for="e-titulo">Título de la entrada</label><input type="text" id="e-titulo" maxlength="120"></div>
+            <div class="campo"><label for="e-cuerpo">Texto (opcional)</label><textarea id="e-cuerpo" maxlength="1500"></textarea></div>
+            <div class="campo"><label for="e-fuente">Enlace a la fuente (opcional)</label><input type="url" id="e-fuente" placeholder="https://…"></div>
+          </div>
+          <div id="mensaje" class="aviso oculto" role="status" style="margin-bottom:14px"></div>
+          <button class="boton lleno" style="width:100%" type="submit" id="guardar" disabled>Guardar cambios</button>
+        </form>
+      </aside>
+    </section>
+  </div>
+</main>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reglas · BingOráculo 2027</title>
+<link rel="icon" href="assets/icons/luna.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="contenedor">
+<article class="reglas tarjeta" style="padding:clamp(24px,4vw,48px)">
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <img class="icono" src="assets/icons/pergamino.svg" alt="" width="64" height="64">
+    <div>
+      <h1>El pergamino de las reglas</h1>
+      <div class="etiqueta" style="margin-top:6px">BingOráculo · Edición 2027</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Resumen</h2>
+    <ol>
+      <li>Crea tu cuenta en esta página (<a href="login.html?modo=crear">Crear cuenta</a>).</li>
+      <li>Escribe tus 24 predicciones en <a href="carta.html">Mi Carta</a> a más tardar el <b>31 de diciembre de 2026 a las 11:59 pm</b>. Tu Carta se genera automáticamente y todos pueden verla.</li>
+      <li>Paga la cuota de ingreso de <b>$50.00 MXN</b> a más tardar el <b>15 de enero de 2027</b>.</li>
+    </ol>
+    <p><b>Solo participa quien paga</b>: quien no pague a tiempo queda fuera del concurso y su Carta se elimina.</p>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <ol type="I">
+      <li>Esta página es el único canal oficial del evento. Aquí se registran los participantes, se envían las predicciones, se publican las Cartas, el marcador y los avisos.</li>
+      <li>Cada participante debe registrarse y enviar sus predicciones a más tardar el 31 de diciembre de 2026 a las 11:59 pm.</li>
+      <li>Cada participante puede modificar sus predicciones las veces que quiera antes de la fecha límite. Solo cuenta la última versión guardada antes de ese momento; después, la Carta queda sellada.</li>
+      <li>La cuota de ingreso es de <b>$50.00 MXN</b>, obligatoria, y la fecha límite de pago es el 15 de enero de 2027.</li>
+      <li>Quien prefiera pagar directamente a los organizadores puede hacerlo; se registrará su pago con su nombre de vidente.</li>
+      <li>Para pagar por transferencia bancaria:
+        <ul>
+          <li>Banco: <span id="banco">BBVA México</span></li>
+          <li>CLABE: <b id="clabe">[CLABE PENDIENTE]</b></li>
+          <li>Concepto: “Bingo <i>nombre</i>”, donde <i>nombre</i> es tu nombre de vidente en esta página.</li>
+          <li>Envía el comprobante de pago y tu nombre de vidente a los organizadores.</li>
+        </ul>
+      </li>
+      <li><b>Solo participa quien pague.</b> Cuando el pago se confirma, tu Carta recibe el sello de pago. Sin sello antes de la fecha límite, la participación queda anulada, sin excepción.</li>
+      <li>Una vez enviadas las predicciones y efectuado el pago, no hay reembolsos ni devoluciones. La única excepción es que el evento se cancele, en cuyo caso se devuelve la cuota completa.</li>
+    </ol>
+    <p>Todas las Cartas son visibles para todos los participantes para mantener la transparencia.</p>
+  </section>
+
+  <section>
+    <h2>Contenido de las predicciones</h2>
+    <ol type="I">
+      <li>Cada participante tiene su propia ronda de predicciones, aunque puede pedir ayuda a amigos o familiares para hacerlas.</li>
+      <li>La Carta consta de <b>24 predicciones</b> sobre lo que podría suceder durante el año <b>2027</b>. El participante solo escribe las predicciones; la Carta se genera automáticamente y las ordena de forma aleatoria.</li>
+      <li>Restricciones:
+        <ol type="a">
+          <li>Las personas involucradas deben ser personalidades públicas (políticos, artistas, deportistas, influencers, etc.) o participantes del concurso. En otro caso, se necesita permiso escrito de la persona involucrada.</li>
+          <li>Una misma situación solo puede repetirse 2 veces con distintas personas. Esto evita llenar la Carta con situaciones como “Se va a morir Chabelo”, “Se va a morir AMLO” y así sucesivamente.</li>
+          <li>Se permiten situaciones basadas en rumores, siempre que no hayan sido confirmadas por fuentes oficiales o por las personas involucradas.</li>
+        </ol>
+      </li>
+      <li><b>Todas las predicciones deben cumplirse durante el año 2027</b>, del 1 de enero a las 12:00 am al 31 de diciembre a las 11:59 pm. Si el hecho ocurre antes o después de 2027, <b>no es válido</b>.</li>
+      <li>Se invita a los participantes a escribir situaciones interesantes para divertirse, no solo cosas probables para ganar, porque el objetivo del concurso es mamar. Si una Carta está llena de situaciones demasiado probables, los organizadores pueden pedir que se cambien algunas predicciones antes de la fecha límite (esto no aplica mientras las predicciones sigan siendo divertidas, creativas, optimistas o bizarras en su mayoría).</li>
+      <li>Todas las Cartas y sus predicciones son visibles para los demás participantes.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Confirmación de predicciones</h2>
+    <ol type="I">
+      <li>Una predicción se da por cumplida cuando la confirman fuentes oficiales o las personas involucradas, y el hecho ocurrió dentro de 2027.</li>
+      <li>Cada predicción cumplida se registra con la fecha y hora de su confirmación, que se usa para desempatar (ver Premios). Cada validación o anulación se publica en <a href="visiones.html">Últimas visiones</a>.</li>
+      <li>Si una predicción genera polémica sobre si debe darse por cumplida, decide el <b>consejo organizador</b>.</li>
+      <li>El consejo organizador está formado por <b>Francisco Cordero</b> y <b>2 participantes del concurso seleccionados al azar</b> mediante ruleta, en vivo, después del cierre del registro. Si alguno de los integrantes está involucrado en la polémica a resolver, no vota en ese caso.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Premios</h2>
+    <p>Se reparte el <b>100 % de lo recaudado</b> por las cuotas de ingreso:</p>
+    <table>
+      <tr><th>Lugar</th><th>Premio</th></tr>
+      <tr><td>Primer lugar</td><td>60 %</td></tr>
+      <tr><td>Segundo lugar</td><td>30 %</td></tr>
+      <tr><td>Tercer lugar</td><td>10 %</td></tr>
+    </table>
+    <ol type="I">
+      <li><b>Ganar por bingo (24 de 24).</b> Gana el primer participante en acertar sus 24 predicciones. Si más de un participante las acierta, el orden de los lugares depende de cuándo completó cada quien su Carta (según la fecha y hora de confirmación de su última predicción).</li>
+      <li><b>Ganar por aciertos.</b> Si en algún lugar nadie ha completado las 24 predicciones, los lugares se asignan según el número de aciertos al cierre de 2027. Si hay participantes con 24 de 24, ocupan los primeros lugares por orden de tiempo, y los lugares restantes se asignan por número de aciertos.</li>
+      <li><b>Empates.</b> Si hay empates, las bolsas de los lugares empatados se juntan y se dividen en partes iguales entre las personas empatadas.
+        <ul>
+          <li>Ejemplo: si 2 personas empatan en primer lugar, juntan las bolsas del 1.º y 2.º lugar (60 % + 30 % = 90 %) y cada una recibe <b>45 %</b> de lo recaudado. La siguiente persona recibe el 3.er lugar (10 %).</li>
+          <li>Ejemplo: si 3 personas empatan en segundo lugar, ocupan los lugares 2.º, 3.º y 4.º; solo se juntan las bolsas del 2.º y 3.º (30 % + 10 % = 40 %), y cada una recibe 13.33 %.</li>
+          <li>Los lugares más allá del tercero no reciben premio.</li>
+        </ul>
+      </li>
+      <li>Los resultados se publican en esta página a más tardar el 15 de enero de 2028, y los premios se pagan dentro de los 7 días siguientes.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Complementos</h2>
+    <ol type="I">
+      <li>Las reglas permanecen flexibles bajo la directiva de que el concurso sea divertido para sus participantes.</li>
+      <li>Ninguna regla se modificará para agraviar o perjudicar a algún participante.</li>
+      <li>Cualquier cambio a las reglas se anuncia en esta página antes de aplicarse.</li>
+    </ol>
+    <p style="font-family:var(--serif);font-size:22px;color:var(--oro);margin-top:28px">Diviértanse y feliz año nuevo 2027 c:</p>
+  </section>
+</article>
+</main>
+<script type="module">
+  import { CONFIG, configurado, pintarMarco, pintarBote, alCambiarSesion, cargarJuego } from './js/app.js';
+  pintarMarco('reglas.html');
+  document.getElementById('clabe').textContent = CONFIG.clabe;
+  document.getElementById('banco').textContent = CONFIG.banco;
+  if (configurado) alCambiarSesion(async () => { try { pintarBote((await cargarJuego()).bote); } catch (e) { console.warn(e); } });
+</script>
+</body>
+</html>

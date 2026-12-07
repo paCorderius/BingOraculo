@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g>
+    <path d="M5.6 3.85 H18.4 A1.55 1.55 0 0 1 18.4 6.95 H5.6 A1.55 1.55 0 0 1 5.6 3.85 Z" fill="none" stroke="#f1e1b1" stroke-width="1.5" stroke-miterlimit="10"/>
+    <path d="M5.6 17.05 H18.4 A1.55 1.55 0 0 1 18.4 20.15 H5.6 A1.55 1.55 0 0 1 5.6 17.05 Z" fill="none" stroke="#f1e1b1" stroke-width="1.5" stroke-miterlimit="10"/>
+    <path d="M6.8 6.95 V17.05" fill="none" stroke="#f1e1b1" stroke-width="1.5" stroke-miterlimit="10"/>
+    <path d="M17.2 6.95 V17.05" fill="none" stroke="#f1e1b1" stroke-width="1.5" stroke-miterlimit="10"/>
+    <path d="M5.6 4.75 A0.65 0.65 0 1 1 5.6 6.05" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M5.6 17.95 A0.65 0.65 0 1 1 5.6 19.25" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M9 9.6 H15" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M9 11.2 H14" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M9 12.8 H15" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M9 14.4 H12.6" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M14.6 13.55 Q14.714 14.386 15.55 14.5 Q14.714 14.614 14.6 15.45 Q14.486 14.614 13.65 14.5 Q14.486 14.386 14.6 13.55 Z" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+  </g>
+</svg>

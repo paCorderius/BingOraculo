@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta · BingOráculo 2027</title>
+<link rel="icon" href="assets/icons/luna.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="contenedor">
+  <section class="tarjeta">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px">
+      <h1 style="display:flex;align-items:center;gap:12px"><img class="icono" src="assets/icons/tarot.svg" alt="" width="44" height="44"><span id="titulo">La Carta</span></h1>
+      <div id="resumen" style="font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"></div>
+    </div>
+    <div id="vista"><p class="tenue">Cargando…</p></div>
+  </section>
+
+  <section class="tarjeta oculto" id="editor">
+    <h2><img class="icono" src="assets/icons/pergamino.svg" alt="" width="32" height="32">Escribe tus 24 visiones</h2>
+    <p class="tenue" style="margin:8px 0 4px">Puedes cambiarlas hasta el <b style="color:var(--oro)">31 de diciembre de 2026 a las 11:59 p.m.</b> (<span id="cuenta"></span>). Después, tu Carta queda sellada.</p>
+    <p class="tenue" style="margin:0 0 18px;font-size:13px">Recuerda: deben cumplirse durante 2027, involucrar a figuras públicas o participantes, y una misma situación solo puede repetirse 2 veces con distintas personas. El orden en la Carta se sortea al guardar por primera vez.</p>
+    <form id="form" novalidate>
+      <div class="editor-grid" id="campos"></div>
+      <div id="mensaje" class="aviso oculto" role="status" style="margin-top:18px"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center">
+        <button class="boton lleno" type="submit" id="guardar">Guardar mi Carta</button>
+        <span class="tenue" id="llenas" style="font-size:13px"></span>
+      </div>
+    </form>
+  </section>
+</main>
+<script type="module" src="js/carta.js"></script>
+</body>
+</html>

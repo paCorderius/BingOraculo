@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g>
+    <path d="M5.319 15.544 L7.481 13.056" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M9.59 12.737 L11.41 13.863" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M13.192 13.331 L14.068 11.454" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M17.169 11.207 L18.414 13.042" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M12.875 15.973 L13.325 18.227" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M3.55 16.6 A0.85 0.85 0 1 0 5.25 16.6 A0.85 0.85 0 1 0 3.55 16.6 Z" fill="none" stroke="#f1e1b1" stroke-miterlimit="10"/>
+    <path d="M7.55 12 A0.85 0.85 0 1 0 9.25 12 A0.85 0.85 0 1 0 7.55 12 Z" fill="none" stroke="#f1e1b1" stroke-miterlimit="10"/>
+    <path d="M11.75 14.6 A0.85 0.85 0 1 0 13.45 14.6 A0.85 0.85 0 1 0 11.75 14.6 Z" fill="none" stroke="#f1e1b1" stroke-miterlimit="10"/>
+    <path d="M15.4 6 Q15.972 8.028 18 8.6 Q15.972 9.172 15.4 11.2 Q14.828 9.172 12.8 8.6 Q14.828 8.028 15.4 6 Z" fill="none" stroke="#f1e1b1" stroke-width="1.5" stroke-miterlimit="10"/>
+    <path d="M19.6 3.3 Q19.886 4.314 20.9 4.6 Q19.886 4.886 19.6 5.9 Q19.314 4.886 18.3 4.6 Q19.314 4.314 19.6 3.3 Z" fill="none" stroke="#f1e1b1" stroke-miterlimit="10"/>
+    <path d="M18.35 14.2 A0.85 0.85 0 1 0 20.05 14.2 A0.85 0.85 0 1 0 18.35 14.2 Z" fill="none" stroke="#f1e1b1" stroke-miterlimit="10"/>
+    <path d="M12.75 19.6 A0.85 0.85 0 1 0 14.45 19.6 A0.85 0.85 0 1 0 12.75 19.6 Z" fill="none" stroke="#f1e1b1" stroke-miterlimit="10"/>
+    <path d="M6 4.8 Q6.12 5.68 7 5.8 Q6.12 5.92 6 6.8 Q5.88 5.92 5 5.8 Q5.88 5.68 6 4.8 Z" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+    <path d="M20 18.9 Q20.108 19.692 20.9 19.8 Q20.108 19.908 20 20.7 Q19.892 19.908 19.1 19.8 Q19.892 19.692 20 18.9 Z" fill="none" stroke="#f1e1b1" stroke-width="0.4" stroke-miterlimit="10"/>
+  </g>
+</svg>

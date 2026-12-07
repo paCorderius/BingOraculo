@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · BingOráculo 2027</title>
+<link rel="icon" href="assets/icons/luna.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="contenedor" style="align-items:center">
+  <section class="tarjeta" style="width:100%;max-width:460px;padding:32px">
+    <div style="display:flex;justify-content:center;margin-bottom:12px"><img class="icono" src="assets/icons/bola.svg" alt="" width="72" height="72"></div>
+    <h1 style="text-align:center" id="titulo">Entra al oráculo</h1>
+    <p class="tenue" style="text-align:center;margin:8px 0 24px" id="subtitulo">Necesitas una cuenta para escribir tu Carta.</p>
+
+    <div class="fila" role="tablist" style="gap:8px;margin-bottom:20px">
+      <button class="boton lleno" style="flex:1" role="tab" id="tab-entrar" aria-selected="true">Entrar</button>
+      <button class="boton" style="flex:1" role="tab" id="tab-crear" aria-selected="false">Crear cuenta</button>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="campo oculto" id="campo-nombre">
+        <label for="nombre">Nombre de vidente (visible para todos)</label>
+        <input type="text" id="nombre" maxlength="30" autocomplete="nickname" placeholder="Ej. Sofi M.">
+      </div>
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" required autocomplete="email">
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" required minlength="6" autocomplete="current-password">
+      </div>
+      <div id="mensaje" class="aviso error oculto" role="alert" style="margin-bottom:16px"></div>
+      <button class="boton lleno" style="width:100%" type="submit" id="enviar">Entrar</button>
+      <p style="text-align:center;font-size:13px;margin:16px 0 0"><a href="#" id="olvide">Olvidé mi contraseña</a></p>
+    </form>
+  </section>
+</main>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>
