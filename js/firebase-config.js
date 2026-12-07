@@ -6,10 +6,10 @@
 //  de Firestore (archivo firestore.rules).
 // ─────────────────────────────────────────────────────────────
 export const firebaseConfig = {
-  apiKey: "PEGA_AQUI_TU_API_KEY",
-  authDomain: "TU-PROYECTO.firebaseapp.com",
-  projectId: "TU-PROYECTO",
-  storageBucket: "TU-PROYECTO.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:0000000000000000"
+  apiKey: "AIzaSyDN5p_DWIjL-_N3AM8l1PEV8j5zQ26Kztk",
+  authDomain: "bingoraculo.firebaseapp.com",
+  projectId: "bingoraculo",
+  storageBucket: "bingoraculo.firebasestorage.app",
+  messagingSenderId: "625167654656",
+  appId: "1:625167654656:web:efbd0f59b5d242a74d5de5"
 };
