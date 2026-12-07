@@ -7,11 +7,15 @@ import { score } from './standings.js';
 pintarMarco('index.html');
 pintarAnio();
 
+// La página principal es solo para videntes con sesión: sin sesión, al inicio de sesión.
+const irALogin = () => location.replace('login.html');
+
 if (!configurado) {
-  $('#visiones').innerHTML = $('#carta-cuerpo').innerHTML = $('#ranking-lista').innerHTML =
-    '<p class="tenue">Conecta Firebase para ver los datos.</p>';
+  irALogin();
 } else {
   alCambiarSesion(async ({ user }) => {
+    if (!user) { irALogin(); return; }
+    $('#inicio').style.visibility = 'visible';
     try {
       const [juego, entradas] = await Promise.all([cargarJuego(), ultimasEntradas(3)]);
       pintarBote(juego.bote);
