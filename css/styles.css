@@ -90,7 +90,7 @@ input:focus, textarea:focus, .boton:focus-visible, a:focus-visible { outline: 2p
 
 /* Carta (bingo) */
 .carta-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.casilla { min-height: 88px; border-radius: 10px; padding: 9px; font-size: 12px; line-height: 1.3; background: #3B087F; border: 1px solid var(--borde); color: var(--texto); overflow-wrap: break-word; hyphens: auto; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+.casilla { min-height: 88px; border-radius: 10px; padding: 9px; font-size: 12px; line-height: 1.3; background: #3B087F; border: 1px solid var(--borde); color: var(--texto); overflow-wrap: break-word; hyphens: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; }
 .casilla.cumplida { background: var(--oro); color: var(--noche); font-weight: 600; border-color: var(--oro); }
 .casilla.cumplida .sello-casilla { font-size: 11px; letter-spacing: .1em; }
 .casilla.libre { background: transparent; border-color: var(--oro); align-items: center; justify-content: center; font-family: var(--serif); color: var(--oro); font-size: 16px; font-weight: 700; }
