@@ -10,5 +10,15 @@ export const CONFIG = {
   banco: 'BBVA México',
   clabe: '012180 015843280919',      // ← escribe aquí tu CLABE
   consejo: 'Francisco Cordero y 2 participantes elegidos al azar',
-  zonaHoraria: 'America/Mexico_City'
+  zonaHoraria: 'America/Mexico_City',
+  // Hall of Fame: ganador de cada edición. nombre: null = aún sin ganador.
+  campeones: [
+    { anio: 2021, nombre: 'María Campana' },
+    { anio: 2022, nombre: 'Alexaaa' },
+    { anio: 2023, nombre: 'High vibes' },
+    { anio: 2024, nombre: 'David' },
+    { anio: 2025, nombre: 'Ibarra' },
+    { anio: 2026, nombre: null },
+    { anio: 2027, nombre: null }
+  ]
 };

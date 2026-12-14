@@ -1,8 +1,8 @@
 import {
   db, configurado, $, esc, fecha, icono, cartaAbierta, CONFIG,
   pintarMarco, pintarBote, exigirSesion, cargarJuego, cartaHTML
-} from './app.js?v=7';
-import { score } from './standings.js?v=7';
+} from './app.js?v=8';
+import { score } from './standings.js?v=8';
 import { doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const MAX = 140;

@@ -175,6 +175,35 @@ input:focus, textarea:focus, .boton:focus-visible, a:focus-visible { outline: 2p
 .reglas table { border-collapse: collapse; margin: 12px 0; }
 .reglas td, .reglas th { border: 1px solid var(--borde); padding: 8px 16px; text-align: left; }
 
+/* Hall of Fame */
+.hof-intro { display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
+.hof-intro p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; }
+.hof-titulo { font-size: clamp(40px, 6vw, 60px); font-weight: 700; line-height: 1; }
+.hof-vigente { flex: 2 1 560px; position: relative; overflow: hidden; border-color: var(--oro); padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.hof-vigente p { margin: 6px 0 0; font-size: 14px; max-width: 440px; position: relative; }
+.hof-deco { position: absolute; right: 24px; top: 24px; opacity: .35; pointer-events: none; }
+.hof-sello { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px; border-radius: 99px; background: var(--oro); color: var(--noche); position: relative; }
+.hof-edicion-txt { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--tenue); position: relative; }
+.hof-nombre { font-family: var(--serif); font-size: clamp(60px, 10vw, 104px); font-weight: 700; line-height: .95; color: var(--oro); overflow-wrap: anywhere; position: relative; }
+.hof-siguiente { flex: 1 1 320px; border-style: dashed; border-color: var(--tenue); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.hof-siguiente p { margin: 0; font-size: 14px; }
+.hof-siguiente-anio { font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1; color: var(--oro); }
+.hof-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.hof-ed { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 20px 16px; min-height: 210px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.hof-ed.vigente { border-color: var(--oro); }
+.hof-ed.pendiente { background: transparent; border-style: dashed; border-color: #8F7FB8; }
+.hof-medalla { width: 52px; height: 52px; border-radius: 99px; border: 1px solid var(--oro); background: var(--noche); display: flex; align-items: center; justify-content: center; }
+.hof-ed.pendiente .hof-medalla { border-style: dashed; border-color: var(--tenue); background: transparent; font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--tenue); }
+.hof-anio { font-family: var(--serif); font-size: 36px; font-weight: 700; line-height: 1; color: var(--oro); }
+.hof-ed.pendiente .hof-anio { color: var(--tenue); }
+.hof-ed .etiqueta { font-size: 11px; letter-spacing: .16em; }
+.hof-ed-nombre { margin-top: auto; font-size: 17px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.hof-ed.pendiente .hof-ed-nombre { font-size: 15px; font-weight: 400; font-style: italic; color: var(--tenue); }
+@media (max-width: 640px) {
+  img.hof-deco { display: none; }
+  .hof-vigente, .hof-siguiente { padding: 24px; }
+}
+
 /* Pie */
 .pie { border-top: 1px solid var(--borde); padding: 22px 32px; text-align: center; font-size: 13px; color: var(--tenue); letter-spacing: .08em; }
 .pie b { font-family: var(--serif); font-size: 16px; color: var(--oro); letter-spacing: 0; }
