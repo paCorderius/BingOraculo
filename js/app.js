@@ -4,9 +4,9 @@ import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/fi
 import {
   getFirestore, doc, getDoc, getDocs, collection, query, orderBy, limit
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { firebaseConfig } from './firebase-config.js?v=7';
-import { CONFIG } from './config.js?v=7';
-import { standings, score } from './standings.js?v=7';
+import { firebaseConfig } from './firebase-config.js?v=8';
+import { CONFIG } from './config.js?v=8';
+import { standings, score } from './standings.js?v=8';
 
 export { CONFIG };
 export const configurado = !String(firebaseConfig.apiKey).startsWith('PEGA_AQUI');
@@ -129,7 +129,8 @@ const PAGINAS = [
   ['carta.html', 'Mi Carta', 'tarot'],
   ['inicio.html#ranking', 'Videntes', 'corona'],
   ['visiones.html', 'Visiones', 'vela'],
-  ['reglas.html', 'Reglas', 'pergamino']
+  ['reglas.html', 'Reglas', 'pergamino'],
+  ['hall-of-fame.html', 'Hall of Fame', 'trofeo']
 ];
 export function pintarMarco(actual) {
   const cab = document.createElement('header');

@@ -15,6 +15,7 @@ Todo el sitio pide sesión: sin sesión, cualquier página manda a `index.html` 
 | `carta.html` | Mi Carta: escribir y editar las 24 visiones hasta el 31/dic/2026 11:59 p.m.; después queda sellada. `carta.html?v=<uid>` muestra la Carta de cualquier vidente. |
 | `visiones.html` | Blog de "Últimas visiones": cada validación o anulación, con enlaces a las predicciones y a la fuente. |
 | `reglas.html` | El pergamino de las reglas. |
+| `hall-of-fame.html` | Hall of Fame: el ganador de cada edición y el campeón vigente. Los nombres se editan en `campeones` dentro de `js/config.js`. |
 | `admin.html` | Solo administrador: sellar pagos, validar/anular predicciones y publicar entradas. |
 
 ---
@@ -46,4 +47,4 @@ El cierre de Cartas lo hace cumplir **Firestore** (no solo la página): después
 
 ## Íconos
 
-`assets/icons/`: bola de cristal y pirámide (originales de PaCordero), luna, tarot, pergamino, corona, reloj de arena, vela y constelación, en 24×24, trazo dorado `#F1E1B1`.
+`assets/icons/`: bola de cristal y pirámide (originales de PaCordero), luna, tarot, pergamino, corona, reloj de arena, vela, constelación y trofeo, en 24×24, trazo dorado `#F1E1B1`.
