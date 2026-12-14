@@ -1,7 +1,7 @@
 import {
   db, configurado, $, esc, fecha, urlSegura, etiquetaEntrada,
   pintarMarco, pintarBote, exigirSesion, cargarJuego
-} from './app.js?v=9';
+} from './app.js?v=10';
 import { collection, getDocs, query, orderBy, doc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 pintarMarco('visiones.html');

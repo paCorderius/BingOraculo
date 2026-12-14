@@ -1,4 +1,4 @@
-import { auth, db, configurado, $, pintarMarco } from './app.js?v=9';
+import { auth, db, configurado, $, pintarMarco } from './app.js?v=10';
 import {
   signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, onAuthStateChanged
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';

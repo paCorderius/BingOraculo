@@ -1,8 +1,8 @@
 import {
   CONFIG, configurado, $, esc, fecha, dinero, cartaAbierta, icono,
   pintarMarco, pintarBote, exigirSesion, cargarJuego, ultimasEntradas, cartaHTML, rankingHTML, urlSegura, etiquetaEntrada
-} from './app.js?v=9';
-import { score } from './standings.js?v=9';
+} from './app.js?v=10';
+import { score } from './standings.js?v=10';
 
 pintarMarco('inicio.html');
 pintarAnio();

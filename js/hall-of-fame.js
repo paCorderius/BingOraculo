@@ -1,4 +1,4 @@
-import { CONFIG, $, esc, icono, cartaAbierta, pintarMarco, pintarBote, exigirSesion, cargarJuego } from './app.js?v=9';
+import { CONFIG, $, esc, icono, cartaAbierta, pintarMarco, pintarBote, exigirSesion, cargarJuego } from './app.js?v=10';
 
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
 

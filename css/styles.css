@@ -42,6 +42,13 @@ input[type=checkbox] { accent-color: var(--oro); width: 18px; height: 18px; }
 .sesion { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--tenue); flex-wrap: wrap; }
 .bote { display: flex; align-items: center; gap: 8px; }
 .bote b { font-family: var(--serif); font-size: 24px; color: var(--oro); }
+/* En computadora: logo y sesión arriba, menú centrado abajo */
+@media (min-width: 900px) {
+  .encabezado { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "marca sesion" "menu menu"; align-items: center; gap: 18px 16px; }
+  .marca { grid-area: marca; }
+  .sesion { grid-area: sesion; justify-self: end; }
+  .menu { grid-area: menu; justify-content: center; gap: 6px 28px; }
+}
 
 /* Tarjetas y botones */
 .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px; min-width: 0; }
