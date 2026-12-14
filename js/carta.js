@@ -1,8 +1,8 @@
 import {
   db, configurado, $, esc, fecha, icono, cartaAbierta, CONFIG,
   pintarMarco, pintarBote, exigirSesion, cargarJuego, cartaHTML
-} from './app.js?v=5';
-import { score } from './standings.js?v=5';
+} from './app.js?v=7';
+import { score } from './standings.js?v=7';
 import { doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const MAX = 140;
@@ -53,8 +53,67 @@ function pintarVista(juego, uid, propia) {
   if (idx != null) document.getElementById('p-' + idx)?.scrollIntoView({ block: 'center' });
 }
 
+/* ── Temas recomendados ─────────────────────────────────── */
+const TEMAS = [
+  { id: 'metas', nombre: 'Metas personales', ideas: [
+    'Un vidente corre su primer medio maratón',
+    'Alguien del grupo por fin aprende a manejar estándar',
+    'Quién sí cumple su propósito de Año Nuevo (y lo presume)'] },
+  { id: 'deportes', nombre: 'Deportes', ideas: [
+    'Un equipo mexicano levanta un título internacional',
+    'Un fichaje bomba que nadie vio venir',
+    'Un jugador famoso se retira a media temporada'] },
+  { id: 'musica', nombre: 'Música (Artistas)', ideas: [
+    'Una banda separada anuncia su regreso',
+    'Un artista agota tres fechas seguidas en CDMX',
+    'Una colaboración que nadie pidió llega al número 1'] },
+  { id: 'peliculas', nombre: 'Películas', ideas: [
+    'La película que gana el Óscar a Mejor Película',
+    'Una secuela o remake que nadie pidió llega a cines',
+    'Una película mexicana rompe récord de taquilla'] },
+  { id: 'politica', nombre: 'Política', ideas: [
+    'Una reforma que se aprueba (o se cae) en el Congreso',
+    'Un político famoso se cambia de partido',
+    'Un escándalo que domina las redes una semana entera'] },
+  { id: 'ia', nombre: 'IA', ideas: [
+    'Una IA gana una competencia que hoy es solo de humanos',
+    'Una empresa grande deja su atención a clientes 100 % en manos de IA',
+    'Un vidente usa IA para escribir su Carta 2028'] },
+  { id: 'economia', nombre: 'Economía', ideas: [
+    'A cuánto cierra el dólar el 31 de diciembre',
+    'El kilo de tortilla rebasa cierta cifra',
+    'Una marca famosa cierra sus tiendas en México'] },
+  { id: 'cotorreo', nombre: 'Cotorreo entre amigos', ideas: [
+    'Quién del grupo se casa, se muda o se rapa',
+    'El viaje que siempre planean por fin sí se hace',
+    'Alguien llega puntual a una reunión (milagro)'] },
+  { id: 'videojuegos', nombre: 'Videojuegos', ideas: [
+    'Un juego muy esperado se retrasa otra vez',
+    'El juego que gana el Game of the Year',
+    'Un vidente le mete más de 100 horas a un solo juego'] }
+];
+
+function pintarTemas() {
+  const lista = $('#temas-lista');
+  lista.innerHTML = TEMAS.map(t =>
+    `<button type="button" class="tema" data-tema="${t.id}" aria-pressed="false">${icono(t.id, 20)}${esc(t.nombre)}</button>`
+  ).join('');
+  const elegir = id => {
+    const t = TEMAS.find(x => x.id === id) || TEMAS[0];
+    lista.querySelectorAll('.tema').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tema === t.id)));
+    $('#temas-ideas').innerHTML = `<h4>Ideas de ${esc(t.nombre)}</h4>` +
+      t.ideas.map(i => `<div class="idea">${esc(i)}</div>`).join('');
+  };
+  lista.addEventListener('click', e => {
+    const b = e.target.closest('.tema');
+    if (b) elegir(b.dataset.tema);
+  });
+  elegir(TEMAS[0].id);
+}
+
 function pintarEditor(carta, uid) {
   $('#editor').classList.remove('oculto');
+  pintarTemas();
   const dias = Math.ceil((CONFIG.limiteCarta - Date.now()) / 86400000);
   $('#cuenta').textContent = `quedan ${dias} día${dias === 1 ? '' : 's'}`;
   const previas = carta?.predictions || [];

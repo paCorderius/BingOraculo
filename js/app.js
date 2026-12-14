@@ -4,9 +4,9 @@ import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/fi
 import {
   getFirestore, doc, getDoc, getDocs, collection, query, orderBy, limit
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { firebaseConfig } from './firebase-config.js?v=5';
-import { CONFIG } from './config.js?v=5';
-import { standings, score } from './standings.js?v=5';
+import { firebaseConfig } from './firebase-config.js?v=7';
+import { CONFIG } from './config.js?v=7';
+import { standings, score } from './standings.js?v=7';
 
 export { CONFIG };
 export const configurado = !String(firebaseConfig.apiKey).startsWith('PEGA_AQUI');
