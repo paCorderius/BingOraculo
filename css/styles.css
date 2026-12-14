@@ -207,3 +207,5 @@ input:focus, textarea:focus, .boton:focus-visible, a:focus-visible { outline: 2p
 /* Pie */
 .pie { border-top: 1px solid var(--borde); padding: 22px 32px; text-align: center; font-size: 13px; color: var(--tenue); letter-spacing: .08em; }
 .pie b { font-family: var(--serif); font-size: 16px; color: var(--oro); letter-spacing: 0; }
+.pie a { color: var(--tenue); text-decoration: underline; text-underline-offset: 3px; }
+.pie a:hover, .pie a[aria-current="page"] { color: var(--oro); }

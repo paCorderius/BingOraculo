@@ -16,6 +16,7 @@ Todo el sitio pide sesión: sin sesión, cualquier página manda a `index.html` 
 | `visiones.html` | Blog de "Últimas visiones": cada validación o anulación, con enlaces a las predicciones y a la fuente. |
 | `reglas.html` | El pergamino de las reglas. |
 | `hall-of-fame.html` | Hall of Fame: el ganador de cada edición y el campeón vigente. Los nombres se editan en `campeones` dentro de `js/config.js`. |
+| `privacidad.html` | Aviso de Privacidad. **No pide sesión** (se puede leer antes de crear cuenta). Enlazado desde el pie de todas las páginas. El correo de contacto se configura en `js/config.js` (`contactoPrivacidad`). |
 | `admin.html` | Solo administrador: sellar pagos, validar/anular predicciones y publicar entradas. |
 
 ---

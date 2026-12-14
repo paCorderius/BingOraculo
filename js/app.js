@@ -4,9 +4,9 @@ import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/fi
 import {
   getFirestore, doc, getDoc, getDocs, collection, query, orderBy, limit
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { firebaseConfig } from './firebase-config.js?v=8';
-import { CONFIG } from './config.js?v=8';
-import { standings, score } from './standings.js?v=8';
+import { firebaseConfig } from './firebase-config.js?v=9';
+import { CONFIG } from './config.js?v=9';
+import { standings, score } from './standings.js?v=9';
 
 export { CONFIG };
 export const configurado = !String(firebaseConfig.apiKey).startsWith('PEGA_AQUI');
@@ -154,7 +154,7 @@ export function pintarMarco(actual) {
 
   const pie = document.createElement('footer');
   pie.className = 'pie';
-  pie.innerHTML = `BingOráculo ${CONFIG.anio} · <b>By PaCordero</b>`;
+  pie.innerHTML = `BingOráculo ${CONFIG.anio} · <b>By PaCordero</b> · <a href="privacidad.html"${actual === 'privacidad.html' ? ' aria-current="page"' : ''}>Aviso de Privacidad</a>`;
   document.body.append(pie);
 
   if (!configurado) {

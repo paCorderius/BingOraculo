@@ -9,6 +9,7 @@ export const CONFIG = {
   limitePago: '15 de enero de 2027',
   banco: 'BBVA México',
   clabe: '012180 015843280919',      // ← escribe aquí tu CLABE
+  contactoPrivacidad: '[CORREO PENDIENTE]', // ← correo para dudas y solicitudes de privacidad
   consejo: 'Francisco Cordero y 2 participantes elegidos al azar',
   zonaHoraria: 'America/Mexico_City',
   // Hall of Fame: ganador de cada edición. nombre: null = aún sin ganador.
