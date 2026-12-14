@@ -100,7 +100,7 @@
   pintarMarco('privacidad.html');
 
   // Correo de contacto (se configura en js/config.js).
-  const correo = CONFIG.contactoPrivacidad || '[CORREO PENDIENTE]';
+  const correo = CONFIG.contactoPrivacidad || 'cisco.corf@gmail.com';
   document.querySelectorAll('.js-contacto').forEach(el => el.textContent = correo);
   if (/^[^\s@\[]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
     document.querySelectorAll('.js-contacto-enlace').forEach(a => a.href = 'mailto:' + correo);
