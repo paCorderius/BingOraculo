@@ -119,9 +119,35 @@ input:focus, textarea:focus, .boton:focus-visible, a:focus-visible { outline: 2p
 .ranking-premio { width: 72px; text-align: right; font-size: 14px; font-weight: 600; color: var(--oro); }
 
 /* Editor de predicciones */
-.editor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.editor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .editor-grid .campo { margin: 0; }
 .contador { font-size: 11px; color: var(--tenue); text-align: right; margin-top: 4px; }
+/* El panel va primero en el HTML: a la derecha en escritorio, arriba en celular */
+.editor-cuerpo { display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.editor-form { flex: 999 1 560px; min-width: 0; }
+
+/* Temas recomendados */
+.temas { flex: 1 1 300px; max-width: 360px; min-width: 0; background: var(--noche); border: 1px solid var(--oro); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.temas h3 { font-size: 26px; margin-top: 4px; }
+.temas p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
+.temas-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.tema { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: 500 14px var(--sans); cursor: pointer; }
+.tema:hover { border-color: var(--oro); }
+.tema[aria-pressed="true"] { border-color: var(--oro); background: var(--violeta); }
+.tema:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.temas-desliza { display: none; font-size: 12px; color: var(--tenue); margin-top: 6px; }
+.temas-ideas { border-top: 1px solid var(--borde); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.temas-ideas h4 { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--oro); margin: 0; }
+.idea { display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.45; }
+.idea::before { content: ''; flex: none; width: 6px; height: 6px; background: var(--oro); transform: rotate(45deg) translateY(-2px); }
+.temas p.temas-nota { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--tarjeta); color: var(--tenue); font-size: 12px; }
+@media (max-width: 640px) {
+  .temas { flex-basis: 100%; max-width: none; padding: 16px; }
+  .editor-form { flex-basis: 100%; }
+  .temas-lista { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 6px; }
+  .tema { flex: none; white-space: nowrap; }
+  .temas-desliza { display: block; }
+}
 
 /* Blog */
 .entrada { display: flex; flex-direction: column; gap: 12px; }
